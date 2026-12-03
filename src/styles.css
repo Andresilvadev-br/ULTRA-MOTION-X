@@ -1,0 +1,22 @@
+/* Ultra Motion X — base CSS for Reveal / Presence / Particles. */
+.umx-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), clip-path .8s cubic-bezier(.16,1,.3,1); }
+.umx-reveal[data-umx-in='false'] { opacity: 0; }
+.umx-rise[data-umx-in='false'] { transform: translate3d(0, 24px, 0); }
+.umx-scale[data-umx-in='false'] { transform: scale(.94); }
+.umx-slash[data-umx-in='false'] { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 1; }
+.umx-slash[data-umx-in='true'] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.umx-presence[data-umx-state] > * { transition: opacity .28s ease, transform .28s cubic-bezier(.16,1,.3,1); }
+.umx-presence[data-umx-state='exit'] > * { opacity: 0; transform: scale(.98); }
+.umx-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-umx-reduced='true'] .umx-reveal { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.umx-decode { font-variant-numeric: tabular-nums; }
+.umx-glitch { position: relative; }
+.umx-glitch[data-umx-glitch='on'] { animation: umx-glitch .42s steps(2, end); }
+@keyframes umx-glitch {
+  0% { clip-path: inset(0 0 0 0); transform: translate(0); filter: none; }
+  20% { clip-path: inset(12% 0 58% 0); transform: translate(-4px, 1px); filter: drop-shadow(3px 0 #ff4655) drop-shadow(-3px 0 #3ff3ff); }
+  40% { clip-path: inset(64% 0 8% 0); transform: translate(4px, -1px); }
+  60% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 0); filter: drop-shadow(-2px 0 #ff4655); }
+  80% { clip-path: inset(0 0 0 0); transform: translate(1px, 0); }
+  100% { clip-path: none; transform: none; filter: none; }
+}
